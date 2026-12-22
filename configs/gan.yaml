@@ -1,0 +1,10 @@
+seed: 42
+latent_dim: 100
+batch_size: 64
+epochs: 50
+patience: 10
+fid_samples: 5000
+learning_rate: 0.0002
+wgan_learning_rate: 0.0001
+critic_steps: 5
+gp_lambda: 10

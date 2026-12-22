@@ -1,0 +1,76 @@
+
+services:
+  gan-studio:
+    image: sumthp/gan-studio:1.0
+    pull_policy: always
+    container_name: gan-studio
+    ports:
+      - "127.0.0.1:8501:8501"
+    restart: unless-stopped
+    environment:
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=5)"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  health:
+    image: sumthp/gan-studio:1.0
+    pull_policy: always
+    container_name: gan-studio-health
+    entrypoint: ["python", "web/health.py"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    depends_on:
+      gan-studio:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=10)"
+      interval: 30s
+      timeout: 15s
+      retries: 3
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: gan-prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+    restart: unless-stopped
+    depends_on:
+      - health
+
+  
+  grafana:
+    image: grafana/grafana:latest
+    container_name: gan-grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+
+
+volumes:
+  prometheus_data:
+  grafana_data:

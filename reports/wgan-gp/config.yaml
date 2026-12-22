@@ -1,0 +1,12 @@
+batch_size: 64
+critic_steps: 5
+epochs: 50
+fid_samples: 5000
+gp_lambda: 10
+latent_dim: 100
+learning_rate: 0.0002
+model: wgan-gp
+patience: 10
+seed: 42
+smoke: false
+wgan_learning_rate: 0.0001

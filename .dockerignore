@@ -1,0 +1,10 @@
+.venv/
+.git/
+.vscode/
+data/
+reports/
+**/__pycache__/
+*.pyc
+*.zip
+models/*
+!models/dcgan.onnx

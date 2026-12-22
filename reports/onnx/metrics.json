@@ -1,0 +1,53 @@
+{
+  "model": "dcgan",
+  "epoch": 46,
+  "opset": 17,
+  "size_bytes": 4282917,
+  "provider": "CPUExecutionProvider",
+  "equivalence": [
+    {
+      "batch": 1,
+      "max_abs_error": 1.1995434761047363e-06,
+      "mean_abs_error": 1.160790645826637e-07,
+      "passed": true
+    },
+    {
+      "batch": 8,
+      "max_abs_error": 1.1026859283447266e-06,
+      "mean_abs_error": 8.400210305126166e-08,
+      "passed": true
+    },
+    {
+      "batch": 16,
+      "max_abs_error": 1.4007091522216797e-06,
+      "mean_abs_error": 1.0142455408868045e-07,
+      "passed": true
+    },
+    {
+      "batch": 64,
+      "max_abs_error": 1.8253922462463379e-06,
+      "mean_abs_error": 1.079044977814192e-07,
+      "passed": true
+    }
+  ],
+  "latency": [
+    {
+      "batch": 1,
+      "p50_ms": 0.30205000075511634,
+      "p95_ms": 0.3486999929009471,
+      "p99_ms": 0.4910999920684849
+    },
+    {
+      "batch": 16,
+      "p50_ms": 3.9408000084222294,
+      "p95_ms": 4.542004997347249,
+      "p99_ms": 4.879557000822388
+    },
+    {
+      "batch": 64,
+      "p50_ms": 14.435450008022599,
+      "p95_ms": 16.901450006116647,
+      "p99_ms": 18.542951006093062
+    }
+  ]
+}
